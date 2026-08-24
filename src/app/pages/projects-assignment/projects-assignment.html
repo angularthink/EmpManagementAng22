@@ -1,1 +1,108 @@
-<p>projects-assignment works!</p>
+<main class="page-panel assignment-page">
+	<header class="page-header assignment-header">
+		<div>
+			<p class="eyebrow">Project workspace</p>
+			<h1>Assign a project</h1>
+			<p class="page-copy">Give a team member a clear brief, timeline, and ownership for their next piece of work.</p>
+		</div>
+		<div class="assignment-status" aria-label="Assignment status">
+			<span class="status-dot" aria-hidden="true"></span>
+			Ready to assign
+		</div>
+	</header>
+
+	<form class="assignment-form" action="#" method="post">
+		<section class="assignment-card assignment-card-main" aria-labelledby="assignment-details-title">
+			<div class="card-heading">
+				<div class="heading-mark" aria-hidden="true">01</div>
+				<div>
+					<h2 id="assignment-details-title">Assignment details</h2>
+					<p>Start with the project and the person responsible for delivering it.</p>
+				</div>
+			</div>
+
+			<div class="form-grid">
+				<div class="form-group form-group-wide">
+					<label for="project">Project <span aria-hidden="true">*</span></label>
+					<select id="project" name="project" required>
+						<option value="" selected disabled>Select a project</option>
+						<option value="people-portal">People portal redesign</option>
+						<option value="payroll-automation">Payroll automation</option>
+						<option value="client-dashboard">Client dashboard</option>
+					</select>
+				</div>
+
+				<div class="form-group form-group-wide">
+					<label for="assignee">Assign to <span aria-hidden="true">*</span></label>
+					<select id="assignee" name="assignee" required>
+						<option value="" selected disabled>Choose a team member</option>
+						<option value="maya-patel">Maya Patel · Engineering</option>
+						<option value="liam-wilson">Liam Wilson · Operations</option>
+						<option value="sofia-chen">Sofia Chen · Design</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="role">Assignment role</label>
+					<input id="role" name="role" type="text" placeholder="e.g. Project lead" />
+				</div>
+
+				<div class="form-group">
+					<label for="priority">Priority</label>
+					<select id="priority" name="priority">
+						<option value="medium" selected>Medium</option>
+						<option value="high">High</option>
+						<option value="low">Low</option>
+					</select>
+				</div>
+			</div>
+		</section>
+
+		<aside class="assignment-card timeline-card" aria-labelledby="timeline-title">
+			<div class="card-heading">
+				<div class="heading-mark heading-mark-accent" aria-hidden="true">02</div>
+				<div>
+					<h2 id="timeline-title">Set the timeline</h2>
+					<p>Make the expected delivery window visible from day one.</p>
+				</div>
+			</div>
+
+			<div class="date-grid">
+				<div class="form-group">
+					<label for="start-date">Start date</label>
+					<input id="start-date" name="startDate" type="date" />
+				</div>
+				<div class="form-group">
+					<label for="due-date">Due date</label>
+					<input id="due-date" name="dueDate" type="date" />
+				</div>
+			</div>
+
+			<div class="timeline-note">
+				<span class="timeline-line" aria-hidden="true"></span>
+				<p>Dates can be adjusted later as the project evolves.</p>
+			</div>
+		</aside>
+
+		<section class="assignment-card brief-card" aria-labelledby="brief-title">
+			<div class="card-heading">
+				<div class="heading-mark heading-mark-dark" aria-hidden="true">03</div>
+				<div>
+					<h2 id="brief-title">Add a brief</h2>
+					<p>Share the context and the first outcome this assignment should achieve.</p>
+				</div>
+			</div>
+
+			<div class="form-group">
+				<label for="brief">Assignment notes</label>
+				<textarea id="brief" name="brief" rows="5" placeholder="Describe the expected outcome, useful links, or important context..."></textarea>
+				<span class="field-hint">Keep the first brief focused. You can add more detail as the work progresses.</span>
+			</div>
+		</section>
+
+		<footer class="form-actions">
+			<button class="btn-ghost" type="button">Cancel</button>
+			<button class="btn-primary assignment-submit" type="submit">Create assignment <span aria-hidden="true">→</span></button>
+		</footer>
+	</form>
+</main>

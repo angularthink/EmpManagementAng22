@@ -1,0 +1,249 @@
+.assignment-page {
+	padding-top: 36px;
+}
+
+.assignment-header {
+	align-items: center;
+	margin-bottom: 30px;
+}
+
+.assignment-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 10px 14px;
+	border: 1px solid rgba(22, 163, 74, 0.2);
+	border-radius: 999px;
+	background: rgba(22, 163, 74, 0.08);
+	color: #15803d;
+	font-size: 0.88rem;
+	font-weight: 700;
+}
+
+.status-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--color-success);
+	box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.13);
+}
+
+.assignment-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr);
+	gap: 20px;
+}
+
+.assignment-card {
+	padding: 26px;
+	border: 1px solid var(--color-border);
+	border-radius: 20px;
+	background: var(--color-surface);
+	box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
+}
+
+.assignment-card-main {
+	min-width: 0;
+}
+
+.card-heading {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	margin-bottom: 24px;
+}
+
+.heading-mark {
+	display: grid;
+	flex: 0 0 38px;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 12px;
+	background: rgba(37, 99, 235, 0.1);
+	color: var(--color-primary);
+	font-size: 0.8rem;
+	font-weight: 800;
+}
+
+.heading-mark-accent {
+	background: rgba(8, 145, 178, 0.11);
+	color: var(--color-accent);
+}
+
+.heading-mark-dark {
+	background: var(--color-text-primary);
+	color: #ffffff;
+}
+
+.card-heading h2 {
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+.card-heading p {
+	margin: 5px 0 0;
+	color: var(--color-secondary);
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.form-grid,
+.date-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px 16px;
+}
+
+.form-group-wide {
+	grid-column: span 2;
+}
+
+.assignment-card .form-group {
+	gap: 7px;
+}
+
+.assignment-card .form-group label {
+	color: var(--color-text-primary);
+	font-size: 0.88rem;
+	font-weight: 700;
+}
+
+.assignment-card label span {
+	color: var(--color-error);
+}
+
+.assignment-card input,
+.assignment-card select,
+.assignment-card textarea {
+	width: 100%;
+	border: 1px solid var(--color-border);
+	border-radius: 12px;
+	background: #ffffff;
+	color: var(--color-text-primary);
+	font: inherit;
+	font-size: 0.95rem;
+	transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.assignment-card input,
+.assignment-card select {
+	min-height: 48px;
+	padding: 12px 14px;
+}
+
+.assignment-card textarea {
+	min-height: 130px;
+	padding: 13px 14px;
+	resize: vertical;
+}
+
+.assignment-card input:focus,
+.assignment-card select:focus,
+.assignment-card textarea:focus {
+	outline: none;
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.13);
+}
+
+.timeline-card {
+	background: linear-gradient(145deg, #ffffff 0%, rgba(8, 145, 178, 0.04) 100%);
+}
+
+.timeline-note {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin-top: 24px;
+	padding-top: 18px;
+	border-top: 1px solid var(--color-border);
+}
+
+.timeline-line {
+	flex: 0 0 3px;
+	min-height: 30px;
+	border-radius: 4px;
+	background: var(--color-accent);
+}
+
+.timeline-note p,
+.field-hint {
+	margin: 0;
+	color: var(--color-secondary);
+	font-size: 0.84rem;
+	line-height: 1.5;
+}
+
+.brief-card {
+	grid-column: 1 / -1;
+}
+
+.field-hint {
+	display: block;
+	margin-top: 2px;
+}
+
+.form-actions {
+	display: flex;
+	grid-column: 1 / -1;
+	justify-content: flex-end;
+	gap: 12px;
+	padding: 4px 0 20px;
+}
+
+.form-actions button {
+	width: auto;
+	min-height: 46px;
+	padding: 12px 20px;
+}
+
+.assignment-submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+
+.assignment-submit span {
+	font-size: 1.2rem;
+	line-height: 0;
+}
+
+@media (max-width: 760px) {
+	.assignment-page {
+		padding-top: 24px;
+	}
+
+	.assignment-form {
+		grid-template-columns: 1fr;
+	}
+
+	.brief-card,
+	.form-actions {
+		grid-column: auto;
+	}
+}
+
+@media (max-width: 520px) {
+	.assignment-card {
+		padding: 20px;
+		border-radius: 16px;
+	}
+
+	.form-grid,
+	.date-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.form-group-wide {
+		grid-column: auto;
+	}
+
+	.form-actions {
+		flex-direction: column-reverse;
+	}
+
+	.form-actions button {
+		width: 100%;
+	}
+}

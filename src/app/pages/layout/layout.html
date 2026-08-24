@@ -1,0 +1,59 @@
+<!-- Pure HTML + CSS layout with sidebar and topbar toggles -->
+<div class="app-shell">
+	<input type="checkbox" id="sidebarToggle" class="toggle-input" hidden />
+	<input type="checkbox" id="menubarToggle" class="toggle-input" hidden />
+
+	<aside class="sidebar" aria-hidden="false">
+		<div class="sidebar-brand">
+			<div class="logo-badge">EM</div>
+			<div class="brand-text">Employee</div>
+		</div>
+		<nav class="sidebar-nav">
+			<a  class="nav-item" routerLink="/admin/dashboard">Dashboard</a>
+			<a  class="nav-item" routerLink="/admin/employee-form">Employees Form</a>
+			<a  class="nav-item" routerLink="/admin/employee-list">Employee List</a>
+            <a  class="nav-item" routerLink="/admin/projects">Projects</a>
+			<a  class="nav-item" routerLink="/admin/projects-assignment"> Project Assignments</a>
+			<a  class="nav-item" routerLink="/">Settings</a>
+		</nav>
+		<label for="sidebarToggle" class="sidebar-toggle" title="Toggle sidebar">
+			<span class="chev"></span>
+		</label>
+	</aside>
+
+	<div class="main-area">
+		<header class="topbar">
+			<div class="topbar-left">
+				<label for="sidebarToggle" class="icon-btn" title="Toggle sidebar">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</label>
+				<div class="topbar-title">Employee Management</div>
+			</div>
+
+			<div class="topbar-right">
+				<label for="menubarToggle" class="icon-btn" title="Toggle menu">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</label>
+				<button class="btn-ghost logoff" (click)="logoff()">Log off</button>
+			</div>
+		</header>
+
+		<div class="topbar-menu">
+			<nav class="menu-items">
+				<a href="#">Overview</a>
+				<a href="#">Reports</a>
+				<a href="#">Activity</a>
+				<a href="#">Help</a>
+			</nav>
+		</div>
+
+		<main class="content">
+			<!-- Application content area (keeps existing Angular outlet if present) -->
+			<div class="page-sample">
+				<h2>Welcome</h2>
+				
+			</div>
+			<router-outlet></router-outlet>
+		</main>
+	</div>
+</div>

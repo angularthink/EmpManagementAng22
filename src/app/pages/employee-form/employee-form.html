@@ -1,0 +1,68 @@
+<div class="page-panel">
+    <h2>Employee Form</h2>
+
+    <form class="login-form">
+
+        <div style="display:flex;gap:12px;">
+            <div class="form-group" style="flex:1;">
+                <label>Employee Name</label>
+                <input type="text" name="employeeName" [(ngModel)]="employeeObj.employeeName" placeholder="Full name" />
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label>Contact No</label>
+                <input type="text" name="contactNo" [(ngModel)]="employeeObj.contactNo" placeholder="Phone" />
+            </div>
+        </div>
+
+        <div style="display:flex;gap:12px;">
+            <div class="form-group" style="flex:1;">
+                <label>Email</label>
+                <input type="email" name="emailId" [(ngModel)]="employeeObj.emailId" placeholder="you@example.com" />
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label>Password</label>
+                <input type="password" name="password" [(ngModel)]="employeeObj.password" placeholder="Password" />
+            </div>
+        </div>
+
+        <!-- Parent / Child dropdowns -->
+        <div style="display:flex;gap:12px; margin-top:6px;">
+            <div class="form-group" style="flex:1;">
+                <label>Deparment Parent</label>
+                <select name="parentDeptId">
+                    <option value="">Select parent</option>
+                    <option value="1">operations</option>
+                    <option value="2">Hr</option>
+                    <option value="3">engineering</option>
+
+                </select>
+            </div>
+
+            <div class="form-group" style="flex:1;">
+                <label>Child (deptId)</label>
+                <select name="deptId" [(ngModel)]="employeeObj.deptId">
+                    <option value="">Select child</option>
+                    <option value="1">Recrutment</option>
+                    <option value="2">Payrole</option>
+
+                </select>
+            </div>
+        </div>
+
+        <!-- gender and role as simple inputs (keeps only two dropdowns above) -->
+        <div style="display:flex;gap:12px; margin-top:6px;">
+            <div class="form-group" style="flex:1;">
+                <label>Gender</label>
+                <input type="text" name="gender" [(ngModel)]="employeeObj.gender" placeholder="Gender" />
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label>Role</label>
+                <input type="text" name="role" [(ngModel)]="employeeObj.role" placeholder="Role" />
+            </div>
+        </div>
+
+        <button class="btn-primary" type="submit" style="margin-top:12px;">Save Employee</button>
+    </form>
+
+
+</div>

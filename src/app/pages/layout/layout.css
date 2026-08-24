@@ -1,0 +1,207 @@
+/* Layout: sidebar  topbar (pure HTML  CSS toggles) */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+    align-items: stretch;
+}
+
+.toggle-input {
+    display: none;
+}
+
+.sidebar {
+    width: 220px;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    padding: 20px 14px;
+    transition: width 220ms ease;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar .logo-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.sidebar .brand-text {
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar .nav-item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sidebar .nav-item.active,
+.sidebar .nav-item:hover {
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--color-primary);
+}
+
+.sidebar-toggle {
+    margin-top: auto;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+}
+
+.sidebar-toggle .chev {
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid var(--color-secondary);
+    border-right: 2px solid var(--color-secondary);
+    transform: rotate(45deg);
+    display: inline-block;
+}
+
+.main-area {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--color-border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.4));
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: var(--color-text-primary);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.topbar-title {
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-ghost {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    cursor: pointer;
+}
+
+.btn-ghost.logoff {
+    background: linear-gradient(90deg, rgba(8, 145, 178, 0.06), rgba(37, 99, 235, 0.02));
+    border-color: rgba(37, 99, 235, 0.08);
+}
+
+.topbar-menu {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 260ms ease, padding 200ms ease;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.topbar-menu .menu-items {
+    display: flex;
+    gap: 16px;
+    padding: 12px 20px;
+}
+
+.topbar-menu .menu-items a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.content {
+    padding: 24px;
+}
+
+
+/* Toggle behaviors using checkbox inputs */
+
+#sidebarToggle:checked~.sidebar {
+    width: 72px;
+}
+
+#sidebarToggle:checked~.sidebar .brand-text,
+#sidebarToggle:checked~.sidebar .nav-item {
+    opacity: 0;
+    transform: translateX(-6px);
+}
+
+#sidebarToggle:checked~.main-area {}
+
+#menubarToggle:checked~.main-area .topbar-menu {
+    max-height: 80px;
+}
+
+/* Responsive */
+
+@media (max-width: 880px) {
+    .sidebar {
+        position: fixed;
+        z-index: 30;
+        height: 100vh;
+        left: 0;
+        top: 0;
+        transform: translateX(0);
+    }
+
+    #sidebarToggle:not(:checked)~.sidebar {
+        transform: translateX(-100%);
+    }
+
+    #sidebarToggle:checked~.sidebar {
+        transform: translateX(0);
+    }
+
+    .main-area {
+        margin-left: 0;
+    }
+}

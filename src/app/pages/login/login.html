@@ -1,0 +1,25 @@
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-brand">
+            <div class="logo-badge">EM</div>
+            <div class="brand-copy">
+                <h1>Employee Management</h1>
+                <p>Sign in to access your employee dashboard.</p>
+            </div>
+        </div>
+        <form class="login-form" novalidate>
+            <div class="form-group">
+                <label for="userName">User Name</label>
+                <input id="userName" name="userName" [(ngModel)]="loginObj.userName" type="text"
+                    placeholder="Enter user name" autocomplete="username" />
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" [(ngModel)]="loginObj.password" type="password"
+                    placeholder="Enter password" autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn-primary" (click)="login()">Sign In</button>
+            <p class="login-help">Use your employee credentials to continue.</p>
+        </form>
+    </div>
+</div>

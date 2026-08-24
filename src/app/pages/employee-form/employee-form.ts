@@ -20,7 +20,7 @@ export class EmployeeForm {
       next: (res: EmployeeModel) => {
         alert("Employee Created Successfully");
       },
-   
+
       error: (err: any) => {
         alert("Error while creating employee");
       }
